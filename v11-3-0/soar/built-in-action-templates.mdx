@@ -4,6 +4,8 @@ UTMStack ships with **73 pre-built action templates** that can be used as buildi
 
 Action templates use **dynamic variables** (e.g., `$(adversary.ip)`) that are automatically replaced with values from the triggering alert at execution time.
 
+From UTMStack v11.4.0, the built-in templates are protected: they and their commands cannot be modified or deleted by any role, and an API request that tries returns `403 Forbidden`. To change a command, create a custom action instead.
+
 ## Block IP / Firewall Rules
 
 Block attacker IP addresses or manage firewall rules to contain threats.

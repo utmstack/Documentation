@@ -89,7 +89,9 @@ Version 12 is a rebuild of most of the product. The main changes compared with v
 |---|---|---|
 | v12.0.0 | 29 September 2026 | Pre-release |
 | v12.0.1 | 6 November 2026 | Pre-release |
-| v12.0.2 | 11 November 2026 | Latest release |
+| v12.0.2 | 11 November 2026 | Release |
+| v12.0.3 | 20 November 2026 | Release |
+| v12.0.4 | 3 December 2026 | Latest release |
 
 ### v12.0.0
 
@@ -185,6 +187,21 @@ This release improves sign-in reliability and corrects the AWS integration.
 
 - The AWS integration now refers to CloudWatch instead of IAM User.
 - A sign-in issue that could occur when no user name was entered is fixed.
+
+### v12.0.3
+
+This release improves data ingestion for groups with special characters and fixes issues with statistics time-range filtering and installation.
+
+- Data for groups with special characters is now ingested correctly.
+- Statistics now apply the selected time-range filters correctly.
+- An installation issue that could affect setup is fixed.
+
+### v12.0.4
+
+This release improves the speed and efficiency of geolocation lookups.
+
+- Geolocation results are returned more quickly, which makes dashboards and reports more responsive.
+- Geolocation processing uses less memory.
 
 ## The main menu
 

@@ -36,3 +36,22 @@ Set your default time zone and date format preferences:
 
 - **Time Zone**: Choose the time zone in which you want to view the logs. By default, logs are stored in UTC.
 - **Date Format**: Choose your preferred date format, such as `Medium`.
+
+## Threat Intelligence
+
+Available from UTMStack v11.4.0. Use the allowlist to stop Threat Intelligence feed alerts for addresses and domains you trust:
+
+- **Allowlist (IPs, CIDRs, Domains)**: IP addresses, CIDR ranges, or domains and hostnames that are excluded from Threat Intelligence feed alerts.
+
+Type an entry in the field and click **Add** (or press Enter). You can add several entries at once by separating them with commas or line breaks. Each entry is shown as a tag marked **IP**, **CIDR** or **Domain**, and you remove it with the **x** on the tag. **Clear all** removes every entry. When the list has more than 8 entries, a filter box appears above it.
+
+Accepted entries:
+
+| Type | Examples |
+|---|---|
+| IP address (IPv4 or IPv6) | `198.51.100.10` |
+| CIDR range (IPv4 prefix 0-32, IPv6 prefix 0-128) | `203.0.113.0/24` |
+| Exact domain or hostname | `example.com` |
+| Wildcard domain | `*.example.com` |
+
+A wildcard entry must contain a dot after `*.`. A name made only of digits and dots is not accepted as a domain. Duplicate entries are ignored. Private and loopback IP addresses are already excluded from Threat Intelligence alerts automatically, so you do not need to add them.
