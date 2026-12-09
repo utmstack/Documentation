@@ -30,6 +30,8 @@ Define settings for alert and incident notifications:
 - **Emails to notify incidents**: List down the email addresses that should receive incident notifications.
 - **Emails to notify alerts**: Specify the email addresses that should receive alert notifications.
 
+From UTMStack v11.4.6 both lists can be left blank. A blank list turns off email notifications for that type: no alert or incident emails are sent, and the Alerts and Incidents views no longer prompt you to configure the email settings. In earlier versions, editing these lists could fail to enable **Save changes** when one of the two fields was empty.
+
 ## Date Settings
 
 Set your default time zone and date format preferences:
