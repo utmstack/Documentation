@@ -7327,6 +7327,25 @@
               "content_path": "12-x/siem/threat-intelligence/user-auditor.mdx"
             },
             {
+              "id": "a3c326bc-c076-4ddf-9d37-2cade71cfcea",
+              "section_id": "5f457d0b-9470-4e2a-bfb3-d191c3201a08",
+              "parent_id": "cef634e0-7a5d-4bdd-b189-ec230fe10013",
+              "title": "Login Anomaly Detection",
+              "slug": "login-anomaly-detection",
+              "type": "page",
+              "order": 4,
+              "source_metadata": {},
+              "metadata": {},
+              "metadata_visibility": {
+                "show_author": true,
+                "show_reading_time": true,
+                "show_publish_date": true,
+                "show_update_date": true,
+                "show_tags": true
+              },
+              "content_path": "12-x/siem/threat-intelligence/login-anomaly-detection.mdx"
+            },
+            {
               "id": "1e69ad80-e33c-408f-baa3-56d5aee11960",
               "section_id": "5f457d0b-9470-4e2a-bfb3-d191c3201a08",
               "title": "Log Explorer and Dashboards",

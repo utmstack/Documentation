@@ -1,0 +1,63 @@
+UTMStack learns how each user normally signs in and raises a **User Behavior Anomaly** alert when a sign-in departs from that pattern in two or three ways at once. The detector is part of the event processor, available since UTMStack v12.0.3 and on by default. There is nothing to install or switch on.
+
+## What it learns
+
+For every user in every tenant, UTMStack keeps a record of each day's activity. Once an hour it rebuilds a profile of that user over the last 90 days:
+
+- **Usual sign-in hour**: the average time of day the user signs in, and how much it varies.
+- **Usual sign-in addresses**: the 10 public addresses the user signs in from most often.
+- **Usual daily activity**: the average number of events per day that name the user, how much it varies, and the 95th percentile.
+
+A user is judged only after the profile holds at least **20 sign-ins on 14 different days**, so new accounts do not raise alerts while their pattern forms.
+
+Once a day UTMStack also saves a snapshot of every profile. When a user who has been inactive for a long time signs in again, the sign-in is compared with that user's last saved profile rather than skipped. The snapshots are kept according to the **User profile history** setting in [Data retention and cold storage](https://docs.utmstack.com/12-x/siem/administration/data-retention-and-cold-storage).
+
+The daily activity record is kept separately from the logs, so profiles keep working after the raw logs reach the end of their retention period.
+
+## Which sign-ins it reads
+
+| Source | Sign-ins counted |
+|---|---|
+| Windows | Successful logons (event 4624) |
+| Linux | Successful SSH logins and audit `USER_LOGIN` successes |
+| Microsoft Entra ID (Azure) | Sign-in log records |
+| Microsoft 365 | Successful sign-ins (record type 15) |
+| AWS | Console logins (`ConsoleLogin` from `signin.amazonaws.com`) |
+| Google Cloud | Sign-ins from `login.googleapis.com` |
+
+The sign-in hour and sign-in address checks use sign-ins that carry a source address, which the Microsoft Entra ID, Microsoft 365, AWS and Google Cloud integrations provide. Windows and Linux sign-ins count toward the daily activity check.
+
+## When it raises an alert
+
+Each new sign-in is checked against the user's profile in three ways:
+
+1. **Unusual hour**: the sign-in hour is more than three times the usual variation away from the user's usual hour.
+2. **Unfamiliar address**: the public address is not one of the user's 10 usual addresses, nor in the same /24 network as one of them. Private addresses (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 and link-local) never count as unfamiliar.
+3. **Unusual activity**: the number of events naming the user today is above the usual daily average plus three times its variation, or above the 95th percentile.
+
+| Signs that match | Result |
+|---|---|
+| One | No alert |
+| Two | **User Behavior Anomaly**, medium severity |
+| Three | **User Behavior Anomaly**, high severity |
+
+## What the alert shows
+
+The alert is named **User Behavior Anomaly**, with the category **User Behavioral Profiling**. Its description names the user and explains each sign that matched, with the usual value next to it. For example:
+
+> User jsmith: Logged in at 03:12 UTC, outside the usual login time around 14:00 UTC. Logged in from 203.0.113.45, an unfamiliar source IP address. 412 events were recorded today (UTC), compared with a usual average of 37.5 per day.
+
+When the user was judged against a saved snapshot, the description says so and gives the snapshot's date.
+
+The alert carries the sign-in event that triggered it as evidence, with the user and source address in the adversary fields. Like any other alert, it can be triaged, tagged, added to an incident and used to start a response flow. Find these alerts on the **Alerts** page by filtering on the alert name, or in **Live Operations**, which shows them as anomalies.
+
+## Tuning
+
+- To stop alerts for a known pattern, such as an administrator who always works at night or a travelling user, create a [tagging rule](https://docs.utmstack.com/12-x/siem/threat-management/tagging-rules-and-false-positives) that marks matching alerts as false positives.
+- The detection limit (three times the usual variation) and the severities are set in the server file `system_plugins_user_behavioral.yaml` in the pipeline folder. The defaults suit most environments.
+
+## Related pages
+
+- [User Auditor](https://docs.utmstack.com/12-x/siem/threat-intelligence/user-auditor): the inventory of user accounts across sources, with identity grouping.
+- [Alerts](https://docs.utmstack.com/12-x/siem/threat-management/alerts)
+- [Tagging rules and false positives](https://docs.utmstack.com/12-x/siem/threat-management/tagging-rules-and-false-positives)

@@ -132,7 +132,7 @@ Posts an in-app notification for the tenant, shown in the bell menu.
 
 ## Open incident
 
-Opens an incident and links the alert that started the flow.
+Opens an incident, or adds to an existing incident with the same name, and links the alert that started the flow.
 
 | Field | YAML key (inside `params`) | Notes |
 |---|---|---|
@@ -142,7 +142,9 @@ Opens an incident and links the alert that started the flow.
 How it behaves:
 
 - The incident's severity is the alert's severity (low when the alert has none).
-- Incident names must be unique in a tenant. A fixed name works only once: the second run fails because an incident with that name already exists. Put a value that changes per alert into the name, for example `$(alert.id)`.
+- Incident names are unique in a tenant. When an incident with the same name already exists, the step adds the alert to it and sets the incident back to **Open** (since UTMStack v12.0.3; earlier versions failed on the second run).
+- Use this to collect related alerts from different rules in one incident. For example, the name `Activity on $(alert.target.host)` gathers every matching alert on the same host. If that field is empty on an alert, the name keeps the placeholder text, so add an **EXISTS** condition on the field to the flow.
+- To open a separate incident for every alert, put a value that changes per alert into the name, for example `$(alert.id)`.
 - The step fails with `soar incident: no alert linked to this execution` when the run has no alert, for example a manual run with raw JSON that has no alert `id`.
 
 ## Send email
