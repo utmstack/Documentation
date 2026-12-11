@@ -63,7 +63,7 @@ UTMStack v12 comes in two editions. A licence can also add the multi-tenant opti
 |---|---|---|
 | Community | Free and open source. No licence file is needed. | The core platform: log collection and search, correlation rules, alerts, incidents, automated response, dashboards, threat intelligence, SOC-AI and the CMMC 2.0 and GDPR compliance frameworks. |
 | Enterprise | A licence from UTMStack, installed in **Configure > Settings > License** | API keys, single sign-on (identity providers), white-label branding and all shipped compliance frameworks. |
-| Multi-tenant option | Part of an Enterprise licence for managed service providers (MSSPs) | Tenants on one server, support access to tenants, and **Apply to all tenants**. |
+| Multi-tenant option | Part of an Enterprise licence for managed service providers (MSSPs) | Tenants on one server, and **Apply to all tenants**. Support access to tenants was removed in v12.0.5: platform administrators can reach every tenant. |
 
 A licence is issued for one server, identified by its instance ID. If a licence expires or cannot be verified, UTMStack falls back to Community. See **License and Editions** for the details.
 
@@ -91,7 +91,8 @@ Version 12 is a rebuild of most of the product. The main changes compared with v
 | v12.0.1 | 6 November 2026 | Pre-release |
 | v12.0.2 | 11 November 2026 | Release |
 | v12.0.3 | 20 November 2026 | Release |
-| v12.0.4 | 3 December 2026 | Latest release |
+| v12.0.4 | 3 December 2026 | Release |
+| v12.0.5 | 10 December 2026 | Latest release |
 
 ### v12.0.0
 
@@ -202,6 +203,22 @@ This release improves the speed and efficiency of geolocation lookups.
 
 - Geolocation results are returned more quickly, which makes dashboards and reports more responsive.
 - Geolocation processing uses less memory.
+
+### v12.0.5
+
+This release adds a guided welcome tour, a compliance assessment workspace and single-address access for service providers.
+
+- A welcome tour walks new users from an empty console to connecting their first integration. You can skip it, and your choice is remembered on your account.
+- The integration guides were expanded to more than 800, with new guides for Docker, Kubernetes and your own applications.
+- Each compliance framework shows assessment progress, what needs action and what is left to review, and you can attach evidence to requirements. Several framework requirements were corrected and a PCI DSS 4.0 DESV framework was added.
+- User behavior alerts appear in User Auditor next to the user they belong to.
+- The Windows agent can collect additional event log channels listed in `windows-event-channels.yml`. See **Windows Agent**.
+- Service providers reach all customers from one web address and switch customer from the selector at the top of the page. One person can belong to several customers with a different role in each. Platform administrators can reach every customer without support access, so the support-access setting and the customer domain were removed. Single sign-in providers and branding are configured once for the whole installation by platform administrators.
+- Invitation emails are sent when someone is added to a customer.
+- Live Operations uses the alert's recorded evidence and your configured time zone, and threat intelligence feeds can be limited to a list of allowed feeds.
+- Agent registration is more secure: a device can no longer take over another device's identity.
+- Upgrading from v11 now carries over Azure connection details, and the upgrade no longer fails when creating the default customer.
+- Fixes: people land in their own account after signing in, administrators no longer see a "missing permission" error on the API keys page, and email addresses with a dot before the @ are accepted.
 
 ## The main menu
 

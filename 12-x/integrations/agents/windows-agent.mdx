@@ -59,6 +59,7 @@ The command downloads the agent into `C:\Program Files\UTMStack\UTMStack Agent`,
 | Services | `UTMStackAgent` (collects and sends logs, runs remote commands) and `UTMStackUpdater` (keeps the agent up to date), both started automatically |
 | Agent log file | `C:\Program Files\UTMStack\UTMStack Agent\logs\utmstack_agent.log` |
 | Local log store | `logs_process\logs.db` in the agent folder, 20 MB by default. See **Agent Command Line**. |
+| Extra channels file | `windows-event-channels.yml` in the agent folder. Created on first start. See **Change what is collected**. |
 | Read positions | `wineventlog_bookmarks.json`: where the agent stopped reading in each channel, so a restart neither loses nor repeats events |
 | Status snapshot | `agent_status.json`, shown by the agent's `status` command |
 
@@ -90,7 +91,9 @@ A channel that does not exist on the host (for example Sysmon when it is not ins
 
 ### Change what is collected
 
-The list of channels is built into the agent; you cannot add or remove channels. You control what ends up in UTMStack in three ways:
+The channels listed above are built into the agent and cannot be removed. From v12.0.5 you can add more channels, and you control what ends up in UTMStack in four ways:
+
+- **Add extra channels.** Edit `windows-event-channels.yml` in the agent folder (`C:\Program Files\UTMStack\UTMStack Agent`) and list the channels under `channels`, one per line, for example `- Microsoft-Windows-DHCP-Server/Operational`. The agent creates the file with instructions on first start. Changes are applied within a few seconds and the service does not need a restart. Channels that are already collected are ignored, and an unreadable file leaves the built-in channels in place. Many Windows channels are disabled by default: enable the channel in Windows (`wevtutil sl <channel> /e:true`) or no events arrive. `/Analytic` and `/Debug` channels cannot be collected. High-volume channels can fill the agent buffer and cause event loss on all channels, including Security.
 
 - **Change what Windows writes to those channels.** The Security channel only contains what the audit policy records. Use Group Policy (**Computer Configuration > Policies > Windows Settings > Security Settings > Advanced Audit Policy Configuration**) to audit more or less.
 - **Install Sysmon** (Microsoft Sysinternals System Monitor) with a configuration of your choice. The agent then also collects the Sysmon channel, which adds process, network and file events the built-in logs do not have.
