@@ -92,7 +92,8 @@ Version 12 is a rebuild of most of the product. The main changes compared with v
 | v12.0.2 | 11 November 2026 | Release |
 | v12.0.3 | 20 November 2026 | Release |
 | v12.0.4 | 3 December 2026 | Release |
-| v12.0.5 | 10 December 2026 | Latest release |
+| v12.0.5 | 10 December 2026 | Release |
+| v12.0.6 | 16 December 2026 | Latest release |
 
 ### v12.0.0
 
@@ -219,6 +220,20 @@ This release adds a guided welcome tour, a compliance assessment workspace and s
 - Agent registration is more secure: a device can no longer take over another device's identity.
 - Upgrading from v11 now carries over Azure connection details, and the upgrade no longer fails when creating the default customer.
 - Fixes: people land in their own account after signing in, administrators no longer see a "missing permission" error on the API keys page, and email addresses with a dot before the @ are accepted.
+
+### v12.0.6
+
+This release keeps your instance running when a source floods it with logs, and warns you about noisy data sources.
+
+- The ingestion queue now has a size limit. If logs arrive faster than they can be stored, the oldest queued logs are dropped instead of exhausting memory. A banner shows the current delay and how many logs were discarded.
+- Data sources that send an unusually high volume of logs are flagged on the Data Sources page.
+- Instance administrators can see the day's data source usage against the licensed limit, and the daily usage report now includes it.
+- Integrations show their level, include the syslog integrations, and keep a stable order: built-in integrations first, then your own.
+- ClickHouse limits the memory a single query can use and spills to disk instead of exhausting it. Pending log batches are retried, not dropped, when ClickHouse is briefly unavailable.
+- Threat intelligence feeds now alert only on connections that succeeded and were not denied, which reduces false positives.
+- Single sign-in (SAML and OIDC) sessions stay valid after the access token expires.
+- Windows events 1100 to 1108 and 104 are now scoped by channel, which prevents false "audit log cleared" alerts. See **Windows** in the rules.
+- Fixes: Live Operations no longer shows echoed events, Sophos XG / SFOS v22 web application firewall logs fill in the status code, the macOS login items rule no longer repeats alerts for the same host, removing an alert from an incident clears its incident mark, and two-factor enrollment is offered on the first onboarding screen.
 
 ## The main menu
 

@@ -310,7 +310,7 @@ Detects potential abuse of Windows Remote Management (WinRM) for lateral movemen
 
 ### Windows audit log was cleared
 
-Detects when the Windows audit log (Security event log) has been cleared. Adversaries may clear event logs to remove evidence of an intrusion.
+Detects when the Windows audit log (Security event log) has been cleared. Adversaries may clear event logs to remove evidence of an intrusion. Only events from the `Security` channel match (fixed in v12.0.6; in earlier versions, event 1102 from other channels, such as the RDP client log, also raised this alert).
 
 - **Category:** Defense Evasion
 - **Technique:** T1070.001 - Indicator Removal: Clear Windows Event Logs
@@ -351,7 +351,7 @@ Changes made by the system itself are left out: SYSTEM, LOCAL SERVICE, NETWORK S
 
 ### Windows: Audit Policy or Event Log Tampering
 
-Detects clearing of event logs (event 104) or command-line tampering with auditing/logging (auditpol /clear or /set ...disable, wevtutil cl, Clear-EventLog, fsutil usn deletejournal). Complements the Security-log-cleared (1102) rule.
+Detects clearing of event logs (event 104 from the `System` channel, `Microsoft-Windows-Eventlog` provider) or command-line tampering with auditing/logging (auditpol /clear or /set ...disable, wevtutil cl, Clear-EventLog, fsutil usn deletejournal). Complements the Security-log-cleared (1102) rule.
 
 - **Category:** Defense Evasion
 - **Technique:** T1562.002 - Impair Defenses: Disable Windows Event Logging
